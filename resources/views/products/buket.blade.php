@@ -133,7 +133,7 @@
 @push('scripts')
 <script>
 function toggleWishlist(productId, btn) {
-    fetch(`/wishlist/${productId}`, {
+    fetch(`{{ url('/wishlist') }}/${productId}`, {
         method: 'POST',
         headers: {
             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,

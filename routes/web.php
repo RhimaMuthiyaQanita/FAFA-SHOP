@@ -32,9 +32,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/pesan/whatsapp', [OrderController::class, 'whatsapp'])->name('order.whatsapp');
 
     // Profile
-    Route::get('/akun',            [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/akun',          [ProfileController::class, 'update'])->name('profile.update');
-    Route::patch('/akun/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::get('/akun',             [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/akun',           [ProfileController::class, 'update'])->name('profile.update');
+    Route::patch('/akun/password',  [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::delete('/akun',          [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 require __DIR__ . '/auth.php';
