@@ -18,13 +18,11 @@
         <div style="width:295px; flex-shrink:0; background:white; border:1px solid #eee; border-radius:8px; padding:20px 24px;">
             <form method="GET" action="{{ route('koleksi.buket') }}">
 
-                {{-- Filter Header --}}
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid #eee;">
                     <span style="font-weight:700; font-size:1rem;">Filter</span>
                     <span style="color:#747474;">⊟</span>
                 </div>
 
-                {{-- Jenis Buket --}}
                 <div style="margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid #eee;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                         <span style="font-weight:700; font-size:.9rem;">Jenis Buket</span>
@@ -42,7 +40,6 @@
                     </div>
                 </div>
 
-                {{-- Lainnya --}}
                 <div style="margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid #eee;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                         <span style="font-weight:700; font-size:.9rem;">Lainnya</span>
@@ -60,7 +57,6 @@
                     </div>
                 </div>
 
-                {{-- Terapkan Filter --}}
                 <button type="submit"
                     style="background:#942A59; color:white; border:none; padding:12px; border-radius:6px; cursor:pointer; font-weight:700; font-size:.875rem; width:100%; font-family:'Mulish',sans-serif;">
                     Terapkan filter
@@ -80,9 +76,6 @@
                             <div style="background:#F5F1EA; height:250px; position:relative; overflow:hidden;">
                                 <img src="{{ $product->primary_image_url }}" alt="{{ $product->name }}"
                                     style="width:100%; height:100%; object-fit:cover;">
-                                <div style="position:absolute; top:12px; left:12px; background:#942A59; color:white; font-size:.75rem; font-weight:700; padding:4px 10px; border-radius:4px;">
-                                    -40%
-                                </div>
                             </div>
 
                             <div style="padding:12px 0 8px;">
@@ -93,9 +86,6 @@
                                 <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
                                     <span style="font-size:.875rem; color:#942A59; font-weight:700;">
                                         Rp {{ number_format($product->price, 0, ',', '.') }}
-                                    </span>
-                                    <span style="font-size:.8rem; color:#999; text-decoration:line-through;">
-                                        Rp {{ number_format($product->price_max, 0, ',', '.') }}
                                     </span>
                                 </div>
                                 <p style="font-size:.8rem; color:#747474; margin:0;">5 terjual</p>
@@ -122,7 +112,6 @@
                 @endforelse
             </div>
 
-            {{-- PAGINATION --}}
             <div style="margin-top:32px; display:flex; justify-content:center;">
                 {{ $products->links() }}
             </div>

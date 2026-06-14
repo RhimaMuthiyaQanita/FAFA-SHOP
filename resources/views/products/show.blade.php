@@ -49,6 +49,8 @@
 
             {{-- Accordion KIRI --}}
             <div style="margin-top:24px;">
+
+                {{-- Detail Produk --}}
                 <div style="border:1px solid #eee; border-radius:8px; overflow:hidden;">
                     <div onclick="toggleAccordion('detail')"
                         style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; cursor:pointer; background:white;">
@@ -56,41 +58,24 @@
                         <span id="detail-icon" style="font-size:1.2rem; color:#181818;">+</span>
                     </div>
                     <div id="detail-content" style="display:none; padding:16px 20px; background:white; border-top:1px solid #eee; font-size:.875rem; color:#555; line-height:1.7;">
-                        {{ $product->description }}
+                        {{-- Sub-section Kain/Motif --}}
+                        <div style="margin-top:16px; padding-top:16px; border-top:1px solid #f0f0f0;">
+                            <p style="font-weight:700; color:#942A59; margin:0 0 12px;">
+                                {{ $product->category->slug == 'koleksi-hijab' ? 'Kain & Perawatan' : 'Motif Dan Durasi Fresh' }}
+                            </p>
+                            @if($product->material)
+                            <p style="margin:0 0 4px;"><strong>{{ $product->category->slug == 'koleksi-hijab' ? 'Kain' : 'Motif' }} :</strong></p>
+                            <p style="margin:0 0 12px;">{{ $product->material }}</p>
+                            @endif
+                            @if($product->recommendation)
+                            <p style="margin:0 0 4px;"><strong>{{ $product->category->slug == 'koleksi-hijab' ? 'Perawatan' : 'Durasi Fresh' }}:</strong></p>
+                            <p style="margin:0;">{{ $product->recommendation }}</p>
+                            @endif
+                        </div>
+
                     </div>
                 </div>
 
-                <div style="border:1px solid #eee; border-radius:8px; overflow:hidden; margin-top:8px;">
-                    <div onclick="toggleAccordion('kain')"
-                        style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; cursor:pointer; background:white;">
-                        <span style="font-weight:700; color:#942A59;">Kain &amp; Perawatan</span>
-                        <span id="kain-icon" style="font-size:1.2rem; color:#942A59;">−</span>
-                    </div>
-                    <div id="kain-content" style="padding:16px 20px; background:white; border-top:1px solid #eee; font-size:.875rem; color:#555; line-height:1.7;">
-                        @if($product->material)
-                        <p style="margin:0 0 8px;"><strong>Kain :</strong></p>
-                        <p style="margin:0 0 12px;">{{ $product->material }}</p>
-                        @endif
-                        @if($product->recommendation)
-                        <p style="margin:0 0 8px;"><strong>Perawatan:</strong></p>
-                        <p style="margin:0;">{{ $product->recommendation }}</p>
-                        @endif
-                    </div>
-                </div>
-
-                <div style="border:1px solid #eee; border-radius:8px; overflow:hidden; margin-top:8px;">
-                    <div onclick="toggleAccordion('pengiriman')"
-                        style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; cursor:pointer; background:white;">
-                        <span style="font-weight:700; color:#942A59;">Pengiriman Dan Pengembalian</span>
-                        <span id="pengiriman-icon" style="font-size:1.2rem; color:#942A59;">−</span>
-                    </div>
-                    <div id="pengiriman-content" style="padding:16px 20px; background:white; border-top:1px solid #eee; font-size:.875rem; color:#555; line-height:1.7;">
-                        <p style="margin:0 0 4px;"><strong>Pengiriman:</strong></p>
-                        <p style="margin:0 0 12px;">Gratis Ongkir Seluruh Indonesia Kecuali Lumajang</p>
-                        <p style="margin:0 0 4px;"><strong>Pengembalian:</strong></p>
-                        <p style="margin:0;">Barang Yang Belum Dicuci Dan Belum Dipakai Berhak Untuk Dikembalikan Atau Ditukar Dalam Waktu 30 Hari Setelah Pembelian. Barang Yang Berlabel "Final Sale" Tidak Berhak Untuk Dikembalikan Atau Ditukar.</p>
-                    </div>
-                </div>
             </div>
         </div>
 
@@ -137,13 +122,11 @@
 
             {{-- Tombol Aksi --}}
             <div style="display:flex; gap:12px; margin-bottom:20px; align-items:stretch;">
-                {{-- Lanjut Pesan --}}
                 <a href="{{ route('order.create') }}"
                     style="flex:1; background:#2e7d32; color:white; padding:14px 20px; border-radius:6px; font-weight:700; font-size:.95rem; text-decoration:none; display:flex; align-items:center; justify-content:center; text-align:center;">
                     Lanjut Ke Form Pemesanan
                 </a>
 
-                {{-- Wishlist --}}
                 @auth
                 <button onclick="toggleWishlist({{ $product->id }}, this)"
                     style="display:flex; align-items:center; gap:8px; background:white; border:1px solid #ddd; padding:14px 20px; border-radius:6px; cursor:pointer; font-family:'Mulish',sans-serif; font-size:.9rem; white-space:nowrap;">
@@ -167,26 +150,24 @@
 
             {{-- Accordion KANAN --}}
             <div>
+                {{-- Informasi Lainnya --}}
                 <div style="border:1px solid #eee; border-radius:8px; overflow:hidden;">
                     <div onclick="toggleAccordion('info')"
                         style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; cursor:pointer; background:white;">
                         <span style="font-weight:700; color:#942A59;">Informasi Lainnya</span>
                         <span id="info-icon" style="font-size:1.2rem; color:#942A59;">+</span>
                     </div>
-                    <div id="info-content" style="display:none; padding:16px 20px; background:white; border-top:1px solid #eee; font-size:.875rem; color:#555;">
-                        Hubungi kami untuk informasi lebih lanjut.
-                    </div>
-                </div>
+                    <div id="info-content" style="display:none; padding:16px 20px; background:white; border-top:1px solid #eee; font-size:.875rem; color:#555; line-height:1.7;">
 
-                <div style="border:1px solid #eee; border-radius:8px; overflow:hidden; margin-top:8px;">
-                    <div onclick="toggleAccordion('pengiriman2')"
-                        style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; cursor:pointer; background:white;">
-                        <span style="font-weight:700; color:#942A59;">Pengiriman Dan Pengembalian</span>
-                        <span id="pengiriman2-icon" style="font-size:1.2rem; color:#942A59;">−</span>
-                    </div>
-                    <div id="pengiriman2-content" style="padding:16px 20px; background:white; border-top:1px solid #eee; font-size:.875rem; color:#555; line-height:1.7;">
-                        <p style="margin:0 0 4px;"><strong>Pengiriman:</strong> Gratis Ongkir Seluruh Indonesia Kecuali Lumajang</p>
-                        <p style="margin:0;"><strong>Pengembalian:</strong> Barang Yang Belum Dicuci Dan Belum Dipakai Berhak Dikembalikan Dalam 30 Hari.</p>
+                        {{-- Sub-section Pengiriman --}}
+                        <div style="margin-top:16px; padding-top:16px; border-top:1px solid #f0f0f0;">
+                            <p style="font-weight:700; color:#942A59; margin:0 0 12px;">Pengiriman Dan Pengembalian</p>
+                            <p style="margin:0 0 4px;"><strong>Pengiriman:</strong></p>
+                            <p style="margin:0 0 12px;">Gratis Ongkir Seluruh Indonesia Kecuali Lumajang</p>
+                            <p style="margin:0 0 4px;"><strong>Pengembalian:</strong></p>
+                            <p style="margin:0;">Barang Yang Belum Dicuci Dan Belum Dipakai Berhak Untuk Dikembalikan Atau Ditukar Dalam Waktu 30 Hari Setelah Pembelian. Barang Yang Berlabel "Final Sale" Tidak Berhak Untuk Dikembalikan Atau Ditukar.</p>
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -215,7 +196,7 @@ function toggleAccordion(id) {
 }
 
 function toggleWishlist(productId, btn) {
-    fetch(`/wishlist/${productId}`, {
+    fetch(`{{ url('/wishlist') }}/${productId}`, {
         method: 'POST',
         headers: {
             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,

@@ -38,4 +38,21 @@ Route::middleware('auth')->group(function () {
     Route::delete('/akun',          [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+// ─── Admin ────────────────────────────────────────────────────
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
+
+    // Produk
+    Route::resource('products', \App\Http\Controllers\Admin\ProductController::class);
+    Route::post('products/{product}/images', [\App\Http\Controllers\Admin\ProductController::class, 'uploadImage'])->name('products.upload-image');
+    Route::delete('products/{product}/images/{image}', [\App\Http\Controllers\Admin\ProductController::class, 'deleteImage'])->name('products.delete-image');
+
+    // Kategori
+    Route::resource('categories', \App\Http\Controllers\Admin\CategoryController::class);
+
+    // Pesanan
+    Route::get('orders', [\App\Http\Controllers\Admin\OrderController::class, 'index'])->name('orders.index');
+    Route::get('orders/{order}', [\App\Http\Controllers\Admin\OrderController::class, 'show'])->name('orders.show');
+    Route::patch('orders/{order}/status', [\App\Http\Controllers\Admin\OrderController::class, 'updateStatus'])->name('orders.status');
+});
 require __DIR__ . '/auth.php';
