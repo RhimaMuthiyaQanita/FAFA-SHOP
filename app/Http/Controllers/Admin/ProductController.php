@@ -53,17 +53,18 @@ class ProductController extends Controller
 
         // Upload gambar
         if ($request->hasFile('images')) {
+            $currentCount = $product->images()->count();
             foreach ($request->file('images') as $i => $image) {
+                if (!$image || !$image->isValid()) continue;
                 $path = $image->store('products', 'public');
                 ProductImage::create([
                     'product_id' => $product->id,
                     'image'      => $path,
-                    'is_primary' => $i === 0,
-                    'order'      => $i,
+                    'is_primary' => $currentCount === 0 && $i === 0,
+                    'order'      => $currentCount + $i,
                 ]);
             }
         }
-
         return redirect()->route('admin.products.index')->with('success', 'Produk berhasil ditambahkan!');
     }
 
@@ -98,19 +99,18 @@ class ProductController extends Controller
             'is_bestseller'  => $request->boolean('is_bestseller'),
         ]);
 
-        // Upload gambar baru
-        if ($request->hasFile('images')) {
-            $currentCount = $product->images()->count();
-            foreach ($request->file('images') as $i => $image) {
-                $path = $image->store('products', 'public');
-                ProductImage::create([
-                    'product_id' => $product->id,
-                    'image'      => $path,
-                    'is_primary' => $currentCount === 0 && $i === 0,
-                    'order'      => $currentCount + $i,
-                ]);
-            }
+    if ($request->hasFile('images')) {
+        $currentCount = $product->images()->count();
+        foreach ($request->file('images') as $i => $image) {
+            $path = $image->store('products', 'public');
+            ProductImage::create([
+                'product_id' => $product->id,
+                'image'      => $path,
+                'is_primary' => $currentCount === 0 && $i === 0,
+                'order'      => $currentCount + $i,
+            ]);
         }
+    }
 
         return redirect()->route('admin.products.index')->with('success', 'Produk berhasil diperbarui!');
     }

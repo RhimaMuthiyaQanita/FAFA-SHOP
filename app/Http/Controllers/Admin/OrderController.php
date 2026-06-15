@@ -9,14 +9,14 @@ class OrderController extends Controller
 {
     public function index()
     {
-        $orders = Order::with('user')->latest()->paginate(15);
-        return view('admin.orders.index', compact('orders'));
-    }
+        $query = Order::with('user')->latest();
 
-    public function show(Order $order)
-    {
-        $order->load('items.product', 'user');
-        return view('admin.orders.show', compact('order'));
+        if (request('status')) {
+            $query->where('status', request('status'));
+        }
+
+        $orders = $query->paginate(15);
+        return view('admin.orders.index', compact('orders'));
     }
 
     public function updateStatus(Order $order, \Illuminate\Http\Request $request)
@@ -29,4 +29,39 @@ class OrderController extends Controller
 
         return redirect()->back()->with('success', 'Status pesanan berhasil diperbarui!');
     }
+
+    public function create()
+{
+    $products = \App\Models\Product::with('primaryImage')->active()->get();
+    return view('admin.orders.create', compact('products'));
+}
+
+public function store(\Illuminate\Http\Request $request)
+{
+    $order = \App\Models\Order::create([
+        'user_id'        => auth()->id(),
+        'order_number'   => 'ORD-' . strtoupper(uniqid()),
+        'customer_name'  => $request->customer_name,
+        'customer_phone' => $request->customer_phone,
+        'address'        => $request->address,
+        'delivery_type'  => $request->delivery_type,
+        'notes'          => $request->notes,
+        'total_price'    => $request->total_price,
+        'status'         => 'pending',
+    ]);
+
+    foreach ($request->items as $item) {
+        $order->items()->create([
+            'product_id'   => $item['product_id'],
+            'product_name' => $item['product_name'],
+            'price'        => $item['price'],
+            'quantity'     => $item['quantity'],
+            'size'         => $item['size'] ?? null,
+            'color'        => $item['color'] ?? null,
+            'subtotal'     => $item['subtotal'],
+        ]);
+    }
+
+    return response()->json(['success' => true]);
+}
 }
