@@ -45,7 +45,7 @@
                     </div>
                     <label style="position:absolute; top:10px; right:10px; background:white; border-radius:6px; padding:6px; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.1);">
                         <span class="material-symbols-outlined" style="font-size:1.1rem; color:#555;">edit</span>
-                        <input type="file" name="images[]" multiple accept="image/*" style="display:none;" onchange="previewImage(this)">
+                        <input type="file" name="new_images[]" multiple accept="image/*" style="display:none;" onchange="previewImage(this)">
                     </label>
                 </div>
             </div>

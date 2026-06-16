@@ -52,10 +52,10 @@ class ProductController extends Controller
         ]);
 
         // Upload gambar
-        if ($request->hasFile('images')) {
+        if ($request->hasFile('new_images')) {
             $currentCount = $product->images()->count();
-            foreach ($request->file('images') as $i => $image) {
-                if (!$image || !$image->isValid()) continue;
+            foreach ($request->file('new_images') as $i => $image) {
+                if (is_null($image)) continue;
                 $path = $image->store('products', 'public');
                 ProductImage::create([
                     'product_id' => $product->id,
